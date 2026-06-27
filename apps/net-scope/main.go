@@ -17,12 +17,13 @@ var scanCmd = &cobra.Command {
 	Use: "scan",
 	Short: "scan and display network topology",
 	Run: func( cmd *cobra.Command, args[] string) {
-		fmt.Println("scanning network topology...")
+		fmt.Println("scanning network topology for env: %s\n", env)
 	},
 }
 
 func init() {
 	rootCmd.AddCommand(scanCmd)
+	scanCmd.Flags().String("env", "dev", "Target environment to scan - dev, staging, prod")
 }
 
 func main() {
